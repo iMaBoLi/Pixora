@@ -39,10 +39,10 @@ function Read-Dictionary([string]$name) {
 
             <Border Style="{DynamicResource Card}">
                 <StackPanel>
-                    <Border x:Name="sdk" CornerRadius="8" Padding="10,5"><TextBlock Text="Prepare the .NET SDK"/></Border>
-                    <Border x:Name="build" CornerRadius="8" Padding="10,5"><TextBlock Text="Build Pixora.exe"/></Border>
-                    <Border x:Name="runtime" CornerRadius="8" Padding="10,5"><TextBlock Text="Add the Visual C++ runtime"/></Border>
-                    <Border x:Name="package" CornerRadius="8" Padding="10,5"><TextBlock Text="Package the files"/></Border>
+                    <Border x:Name="StepSdk" CornerRadius="8" Padding="10,5"><TextBlock Text="Prepare the .NET SDK"/></Border>
+                    <Border x:Name="StepBuild" CornerRadius="8" Padding="10,5"><TextBlock Text="Build Pixora.exe"/></Border>
+                    <Border x:Name="StepRuntime" CornerRadius="8" Padding="10,5"><TextBlock Text="Add the Visual C++ runtime"/></Border>
+                    <Border x:Name="StepPackage" CornerRadius="8" Padding="10,5"><TextBlock Text="Package the files"/></Border>
                 </StackPanel>
             </Border>
 
@@ -73,7 +73,7 @@ $window.Resources.MergedDictionaries.Add((Read-Dictionary 'Styles'))
 $window.Style = $window.FindResource('AppWindow')
 
 $ui = @{}
-foreach ($name in 'Logo', 'Subtitle', 'Installer', 'Zip', 'sdk', 'build', 'runtime', 'package', 'Progress', 'Status', 'Build', 'Cancel', 'Open', 'Output') {
+foreach ($name in 'Logo', 'Subtitle', 'Installer', 'Zip', 'StepSdk', 'StepBuild', 'StepRuntime', 'StepPackage', 'Progress', 'Status', 'Build', 'Cancel', 'Open', 'Output') {
     $ui[$name] = $window.FindName($name)
 }
 
@@ -87,7 +87,7 @@ $state = @{ Process = $null; Log = $null; Position = 0; Rest = ''; Step = $null;
 $steps = 'sdk', 'build', 'runtime', 'package'
 
 function Set-Step([string]$name, [string]$look) {
-    $border = $ui[$name]
+    $border = $ui["Step$name"]
     $text = $border.Child
     $border.ClearValue([Windows.Controls.Border]::BackgroundProperty)
     $text.ClearValue([Windows.Controls.TextBlock]::ForegroundProperty)
@@ -122,7 +122,7 @@ function Read-Log {
             $state.Step = $Matches[1]
             Set-Step $state.Step 'active'
             $ui.Progress.Value = $state.Count
-            $ui.Status.Text = $ui[$state.Step].Child.Text + '...'
+            $ui.Status.Text = $ui["Step$($state.Step)"].Child.Text + '...'
         }
         elseif ($line -match '^##WARN (.*)') { $state.Warning = $Matches[1] }
         elseif ($line -match '^##ERROR (.*)') { $state.Error = $Matches[1] }
