@@ -24,18 +24,18 @@ namespace Pixora.Ocr
 
         public static readonly LanguageModel[] Catalog =
         {
-            new LanguageModel { Code = "fas", Name = "فارسی", Size = "۳ مگابایت" },
-            new LanguageModel { Code = "eng", Name = "انگلیسی", Size = "۱۵ مگابایت" },
-            new LanguageModel { Code = "ara", Name = "عربی", Size = "۱۲ مگابایت" },
-            new LanguageModel { Code = "urd", Name = "اردو", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "tur", Name = "ترکی", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "deu", Name = "آلمانی", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "fra", Name = "فرانسوی", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "spa", Name = "اسپانیایی", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "rus", Name = "روسی", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "chi_sim", Name = "چینی ساده", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "jpn", Name = "ژاپنی", Size = "کمتر از ۲۰ مگابایت" },
-            new LanguageModel { Code = "kor", Name = "کره‌ای", Size = "کمتر از ۲۰ مگابایت" },
+            new LanguageModel { Code = "fas", Name = "Persian", Size = "3 MB" },
+            new LanguageModel { Code = "eng", Name = "English", Size = "15 MB" },
+            new LanguageModel { Code = "ara", Name = "Arabic", Size = "12 MB" },
+            new LanguageModel { Code = "urd", Name = "Urdu", Size = "Under 20 MB" },
+            new LanguageModel { Code = "tur", Name = "Turkish", Size = "Under 20 MB" },
+            new LanguageModel { Code = "deu", Name = "German", Size = "Under 20 MB" },
+            new LanguageModel { Code = "fra", Name = "French", Size = "Under 20 MB" },
+            new LanguageModel { Code = "spa", Name = "Spanish", Size = "Under 20 MB" },
+            new LanguageModel { Code = "rus", Name = "Russian", Size = "Under 20 MB" },
+            new LanguageModel { Code = "chi_sim", Name = "Chinese (Simplified)", Size = "Under 20 MB" },
+            new LanguageModel { Code = "jpn", Name = "Japanese", Size = "Under 20 MB" },
+            new LanguageModel { Code = "kor", Name = "Korean", Size = "Under 20 MB" },
         };
 
         private static string PathOf(string code) => Path.Combine(AppPaths.Models, code + ".traineddata");

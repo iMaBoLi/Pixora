@@ -44,7 +44,7 @@ namespace Pixora.Ocr
                 var languages = ActiveLanguages();
                 if (languages.Length == 0)
                 {
-                    result.Warning = "برای خواندن فارسی، مدل آن را از بخش «زبان‌ها» دانلود کنید.";
+                    result.Warning = "To read Persian, download its model on the Languages page.";
                     result.Lines = Finish(fast);
                     return result;
                 }
@@ -59,7 +59,7 @@ namespace Pixora.Ocr
                 catch (Exception error)
                 {
                     Log.Error("tesseract", error);
-                    result.Warning = "موتور فارسی اجرا نشد. مدل را دوباره دانلود کنید و نصب بودن Visual C++ 2019 را بررسی کنید.";
+                    result.Warning = "The Tesseract engine didn't start. Download the model again and check that Visual C++ 2019 is installed.";
                     result.Lines = Finish(fast);
                 }
             }
