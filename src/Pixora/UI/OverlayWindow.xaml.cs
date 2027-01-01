@@ -10,6 +10,7 @@ using System.Windows.Interop;
 using System.Windows.Media.Animation;
 using Pixora.Core;
 using Pixora.Ocr;
+using Capture = Pixora.Core.Capture;
 using Point = System.Windows.Point;
 using Rect = System.Windows.Rect;
 
@@ -317,7 +318,7 @@ namespace Pixora.UI
 
         private Button AddButton(string icon, string text, string tip, Action action, string style = null)
         {
-            var button = new Button { Content = Icon.Labeled(icon, text), ToolTip = tip, Margin = new Thickness(3), Focusable = false };
+            var button = new Button { Content = Pixora.UI.Icon.Labeled(icon, text), ToolTip = tip, Margin = new Thickness(3), Focusable = false };
             if (style != null) button.Style = (Style)FindResource(style);
             button.Click += (s, e) => action();
             Buttons.Children.Add(button);
@@ -332,7 +333,16 @@ namespace Pixora.UI
             regionButton = AddButton("crop", "خواندن دقیق ناحیه", "R", () => SetRegionMode(!regionArmed));
             if (System.Windows.Forms.Screen.AllScreens.Length > 1)
                 AddButton("monitor", "نمایشگر بعدی", "Tab", () => NextScreen?.Invoke());
+            AddButton("move", "جابه‌جایی نوار", "T", MoveToolbar, "GhostButton");
             AddButton("close", "بستن", "Esc", Close, "GhostButton");
+        }
+
+        /// <summary>Moves the toolbar to the other edge so the text under it can be selected.</summary>
+        private void MoveToolbar()
+        {
+            var atBottom = Toolbar.VerticalAlignment == VerticalAlignment.Bottom;
+            Toolbar.VerticalAlignment = atBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+            Toolbar.Margin = atBottom ? new Thickness(16, 36, 16, 16) : new Thickness(16, 16, 16, 36);
         }
 
         private void FindText(string query)
@@ -395,6 +405,7 @@ namespace Pixora.UI
             else if (control && e.Key == Key.C) Copy(shift);
             else if (control && e.Key == Key.A) Select(flat);
             else if (e.Key == Key.E) Edit();
+            else if (e.Key == Key.T) MoveToolbar();
             else if (e.Key == Key.R) SetRegionMode(!regionArmed);
             else if (e.Key == Key.Tab && System.Windows.Forms.Screen.AllScreens.Length > 1) NextScreen?.Invoke();
             else return;
