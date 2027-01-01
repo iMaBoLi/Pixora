@@ -32,7 +32,6 @@ namespace Pixora.UI
                 ShowActivated = false,
                 Topmost = true,
                 SizeToContent = SizeToContent.WidthAndHeight,
-                FlowDirection = FlowDirection.RightToLeft,
                 FontFamily = (FontFamily)Application.Current.FindResource("AppFont"),
                 Content = body,
             };

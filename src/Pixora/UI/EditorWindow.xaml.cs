@@ -18,7 +18,7 @@ namespace Pixora.UI
             Body.Text = text;
             CopyButton.Click += (s, e) =>
             {
-                if (ClipboardHelper.SetText(Body.SelectionLength > 0 ? Body.SelectedText : Body.Text)) Toast.Show("متن کپی شد");
+                if (ClipboardHelper.SetText(Body.SelectionLength > 0 ? Body.SelectedText : Body.Text)) Toast.Show("Text copied");
             };
             JoinButton.Click += (s, e) => Body.Text = Regex.Replace(Body.Text, @"\s*[\r\n]+\s*", " ");
             SaveButton.Click += (s, e) => Save();
@@ -28,7 +28,7 @@ namespace Pixora.UI
         private void UpdateCount()
         {
             var words = Body.Text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries).Length;
-            Count.Text = $"{words} کلمه، {Body.Text.Length} نویسه";
+            Count.Text = $"{words} words, {Body.Text.Length} characters";
         }
 
         private void Save()
@@ -38,12 +38,12 @@ namespace Pixora.UI
             try
             {
                 File.WriteAllText(dialog.FileName, Body.Text, new UTF8Encoding(true));
-                Toast.Show("فایل ذخیره شد");
+                Toast.Show("File saved");
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
                 Log.Error("save text", error);
-                Toast.Show("ذخیره نشد. پوشه دیگری انتخاب کنید.");
+                Toast.Show("Couldn't save. Choose a different folder.");
             }
         }
     }
