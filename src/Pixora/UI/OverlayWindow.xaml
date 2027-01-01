@@ -27,13 +27,13 @@
             </Grid>
         </Viewbox>
 
-        <Border x:Name="Toolbar" FlowDirection="RightToLeft" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+        <Border x:Name="Toolbar" VerticalAlignment="Bottom" HorizontalAlignment="Center"
                 Margin="16,16,16,36" Padding="10" CornerRadius="18" Background="{DynamicResource Side}"
                 BorderBrush="{DynamicResource Line}" BorderThickness="1">
             <StackPanel>
                 <DockPanel Margin="6,0,6,8">
-                    <TextBox x:Name="Search" DockPanel.Dock="Left" Width="190" Padding="8,3" Margin="12,0,0,0"
-                             ToolTip="جست‌وجو در متن‌های صفحه (Ctrl+F)" AutomationProperties.Name="جست‌وجو در متن‌ها"/>
+                    <TextBox x:Name="Search" DockPanel.Dock="Right" Width="190" Padding="8,3" Margin="12,0,0,0"
+                             ToolTip="Search the text on screen (Ctrl+F)" AutomationProperties.Name="Search text"/>
                     <TextBlock x:Name="Status" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="460"
                                AutomationProperties.LiveSetting="Polite"/>
                 </DockPanel>

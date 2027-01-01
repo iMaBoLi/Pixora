@@ -95,7 +95,7 @@ namespace Pixora.UI
             if (busy || closed) return;
             busy = true;
             StartBeam(area);
-            Status.Text = region ? "خواندن دقیق ناحیه…" : "در حال خواندن صفحه…";
+            Status.Text = region ? "Reading the region closely…" : "Reading the screen…";
             try
             {
                 var existing = region ? lines : new List<OcrLine>();
@@ -103,7 +103,7 @@ namespace Pixora.UI
                 {
                     if (closed || region) return;
                     SetLines(preview);
-                    Status.Text = $"{flat.Count} کلمه آماده است، در حال دقیق‌تر کردن…";
+                    Status.Text = $"{flat.Count} words ready, refining…";
                 });
                 if (closed) return;
 
@@ -126,13 +126,13 @@ namespace Pixora.UI
                         new Point(w.Box.X + w.Box.Width / 2, w.Box.Y + w.Box.Height / 2)))));
                 }
                 Status.Text = result.Warning ?? (flat.Count == 0
-                    ? "متنی پیدا نشد. با R دور متن کادر بکشید تا دقیق‌تر خوانده شود."
-                    : $"{flat.Count} کلمه پیدا شد. روی متن بکشید و Ctrl+C بزنید.");
+                    ? "No text found. Press R and draw a box around it for a closer read."
+                    : $"Words found: {flat.Count}. Drag over text, then press Ctrl+C.");
             }
             catch (Exception error)
             {
                 Log.Error("scan", error);
-                if (!closed) Status.Text = "خواندن صفحه ناموفق بود. دوباره اسکن کنید.";
+                if (!closed) Status.Text = "Couldn't read the screen. Scan again.";
             }
             finally
             {
@@ -267,14 +267,14 @@ namespace Pixora.UI
                 if (closed) return;
                 var text = Layout.ToText(result.Lines, w => true, Settings.Current.JoinLines);
                 Close();
-                if (ClipboardHelper.SetText(text)) Toast.Show("متن کپی شد");
-                else Toast.Show(result.Warning ?? "متنی در این ناحیه پیدا نشد");
+                if (ClipboardHelper.SetText(text)) Toast.Show("Text copied");
+                else Toast.Show(result.Warning ?? "No text found in this region");
             }
             catch (Exception error)
             {
                 Log.Error("quick copy", error);
                 Close();
-                Toast.Show("خواندن ناحیه ناموفق بود");
+                Toast.Show("Couldn't read the region");
             }
         }
 
@@ -289,15 +289,15 @@ namespace Pixora.UI
             var text = SelectedText(everything);
             if (!ClipboardHelper.SetText(text))
             {
-                Status.Text = text.Length == 0 ? "هنوز متنی برای کپی نیست." : "کلیپ‌بورد در دسترس نیست. دوباره بزنید.";
+                Status.Text = text.Length == 0 ? "There's no text to copy yet." : "The clipboard is busy. Try again.";
                 return;
             }
             if (Settings.Current.CloseAfterCopy)
             {
                 Close();
-                Toast.Show("متن کپی شد");
+                Toast.Show("Text copied");
             }
-            else Status.Text = "متن کپی شد.";
+            else Status.Text = "Text copied.";
         }
 
         private void Edit()
@@ -313,7 +313,7 @@ namespace Pixora.UI
             Surface.Cursor = Cursors.Cross;
             if (regionButton != null)
                 regionButton.Style = (Style)FindResource(on ? (object)"PrimaryButton" : typeof(Button));
-            if (on) Status.Text = "دور متن ریز یا کم‌رنگ کادر بکشید.";
+            if (on) Status.Text = "Draw a box around small or faint text.";
         }
 
         private Button AddButton(string icon, string text, string tip, Action action, string style = null)
@@ -327,14 +327,14 @@ namespace Pixora.UI
 
         private void BuildToolbar()
         {
-            AddButton("copy", "کپی", "Ctrl+C یا Enter", () => Copy(false), "PrimaryButton");
-            AddButton("all", "کپی همه", "Ctrl+Shift+C", () => Copy(true));
-            AddButton("edit", "ویرایش متن", "E", Edit);
-            regionButton = AddButton("crop", "خواندن دقیق ناحیه", "R", () => SetRegionMode(!regionArmed));
+            AddButton("copy", "Copy", "Ctrl+C or Enter", () => Copy(false), "PrimaryButton");
+            AddButton("all", "Copy all", "Ctrl+Shift+C", () => Copy(true));
+            AddButton("edit", "Edit text", "E", Edit);
+            regionButton = AddButton("crop", "Read region closely", "R", () => SetRegionMode(!regionArmed));
             if (System.Windows.Forms.Screen.AllScreens.Length > 1)
-                AddButton("monitor", "نمایشگر بعدی", "Tab", () => NextScreen?.Invoke());
-            AddButton("move", "جابه‌جایی نوار", "T", MoveToolbar, "GhostButton");
-            AddButton("close", "بستن", "Esc", Close, "GhostButton");
+                AddButton("monitor", "Next monitor", "Tab", () => NextScreen?.Invoke());
+            AddButton("move", "Move toolbar", "T", MoveToolbar, "GhostButton");
+            AddButton("close", "Close", "Esc", Close, "GhostButton");
         }
 
         /// <summary>Moves the toolbar to the other edge so the text under it can be selected.</summary>
@@ -356,7 +356,7 @@ namespace Pixora.UI
             var found = flat.Where(w => TextUtils.NormalizePersian(w.Text)
                 .IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
             Select(found);
-            Status.Text = $"{found.Count} مورد پیدا شد.";
+            Status.Text = $"Matches: {found.Count}";
         }
 
         private void OnContext(object sender, MouseButtonEventArgs e)
@@ -364,24 +364,24 @@ namespace Pixora.UI
             var word = WordAt(e.GetPosition(Surface));
             if (word != null && !Words.Selected.Contains(word)) Select(new[] { word });
 
-            var menu = new ContextMenu { FlowDirection = FlowDirection.RightToLeft };
+            var menu = new ContextMenu();
             Action<string, Action> add = (title, action) =>
             {
                 var item = new MenuItem { Header = title };
                 item.Click += (s, a) => action();
                 menu.Items.Add(item);
             };
-            add("کپی", () => Copy(false));
-            add("کپی همه", () => Copy(true));
-            add("ویرایش متن", Edit);
+            add("Copy", () => Copy(false));
+            add("Copy all", () => Copy(true));
+            add("Edit text", Edit);
 
             var text = SelectedText(false);
             var link = Regex.Match(text, @"(https?://|www\.)[^\s<>""]+", RegexOptions.IgnoreCase);
             if (link.Success)
-                add("باز کردن پیوند", () => Open(link.Value.StartsWith("www.", StringComparison.OrdinalIgnoreCase)
+                add("Open link", () => Open(link.Value.StartsWith("www.", StringComparison.OrdinalIgnoreCase)
                     ? "https://" + link.Value : link.Value));
             if (text.Length > 0 && text.Length < 400)
-                add("جست‌وجو در وب", () => Open("https://www.google.com/search?q=" + Uri.EscapeDataString(text)));
+                add("Search the web", () => Open("https://www.google.com/search?q=" + Uri.EscapeDataString(text)));
             menu.IsOpen = true;
         }
 
