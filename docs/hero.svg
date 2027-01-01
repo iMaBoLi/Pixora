@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="Vazirmatn, Segoe UI, Tahoma, sans-serif">
+  <style>
+    .beam { animation: beam 7s ease-in-out infinite; }
+    @keyframes beam { 0% { transform: translateY(0); opacity: 0 } 5% { opacity: 1 } 32% { transform: translateY(290px); opacity: 1 } 36%,100% { transform: translateY(290px); opacity: 0 } }
+    .box { opacity: 0; animation: box 7s infinite; }
+    @keyframes box { 0%,8% { opacity: 0 } 14%,92% { opacity: 1 } 97%,100% { opacity: 0 } }
+    .b2 { animation-delay: .35s } .b3 { animation-delay: .7s } .b4 { animation-delay: 1.05s }
+    .mark { transform-box: fill-box; transform-origin: right; transform: scaleX(0); animation: mark 7s ease-out infinite; }
+    .m2 { animation-name: mark2 }
+    @keyframes mark { 0%,40% { transform: scaleX(0) } 52%,92% { transform: scaleX(1) } 97%,100% { transform: scaleX(0) } }
+    @keyframes mark2 { 0%,52% { transform: scaleX(0) } 62%,92% { transform: scaleX(1) } 97%,100% { transform: scaleX(0) } }
+    .toast { opacity: 0; animation: toast 7s infinite; }
+    @keyframes toast { 0%,66% { opacity: 0; transform: translateY(12px) } 71%,92% { opacity: 1; transform: translateY(0) } 97%,100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } .box,.toast { opacity: 1 } .mark { transform: none } .beam { display: none } }
+  </style>
+  <rect width="960" height="420" rx="24" fill="#0F1B33"/>
+  <rect x="40" y="40" width="880" height="340" rx="16" fill="#F5F7FB"/>
+  <circle cx="68" cy="66" r="6" fill="#A9B6D3"/><circle cx="88" cy="66" r="6" fill="#A9B6D3"/><circle cx="108" cy="66" r="6" fill="#A9B6D3"/>
+  <rect x="40" y="90" width="880" height="2" fill="#E4EBF9"/>
+
+  <rect class="mark" x="296" y="112" width="590" height="54" rx="6" fill="#FFE14D"/>
+  <rect class="mark m2" x="452" y="178" width="434" height="42" rx="6" fill="#FFE14D"/>
+
+  <g fill="#0F1B33" direction="rtl" text-anchor="start">
+    <text x="876" y="150" font-size="34" font-weight="700">هر متنی که می‌بینید، کپی کنید</text>
+    <text x="876" y="207" font-size="23">حتی داخل عکس، ویدیو و پنجره‌ها</text>
+    <text x="876" y="265" font-size="21" fill="#4A5878">کاملاً آفلاین، روی کامپیوتر خودتان</text>
+  </g>
+  <text x="70" y="326" font-size="22" fill="#4A5878" font-family="Consolas, monospace">Error 0x80070057: invalid parameter</text>
+
+  <g fill="none" stroke="#3D7BFF" stroke-width="2">
+    <rect class="box" x="296" y="112" width="590" height="54" rx="6"/>
+    <rect class="box b2" x="452" y="178" width="434" height="42" rx="6"/>
+    <rect class="box b3" x="470" y="238" width="416" height="40" rx="6"/>
+    <rect class="box b4" x="62" y="302" width="486" height="36" rx="6"/>
+  </g>
+
+  <g class="beam">
+    <rect x="40" y="62" width="880" height="30" fill="#3D7BFF" opacity=".18"/>
+    <rect x="40" y="90" width="880" height="3" fill="#3D7BFF"/>
+  </g>
+
+  <g class="toast">
+    <rect x="70" y="118" width="190" height="48" rx="14" fill="#0F1B33"/>
+    <text x="165" y="149" font-size="19" font-weight="700" fill="#FFE14D" text-anchor="middle" direction="rtl">متن کپی شد</text>
+  </g>
+</svg>
