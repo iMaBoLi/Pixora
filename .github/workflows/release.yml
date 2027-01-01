@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $xml = [xml](Get-Content src/Pixora/Pixora.csproj)
+          "value=$($xml.Project.PropertyGroup.Version)" >> $env:GITHUB_OUTPUT
+
+      - name: Build
+        run: dotnet build src/Pixora/Pixora.csproj -c Release -o publish
+
+      - name: Add the Visual C++ runtime and drop unused files
+        shell: pwsh
+        run: |
+          foreach ($file in "vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll") {
+            Copy-Item "$env:SystemRoot\System32\$file" publish
+          }
+          Remove-Item publish\x86 -Recurse -Force -ErrorAction SilentlyContinue
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item dist -ItemType Directory -Force | Out-Null
+          Compress-Archive publish\* "dist\Pixora-${{ steps.version.outputs.value }}-portable.zip"
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.version.outputs.value }} installer\pixora.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pixora
+          path: dist/*
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create $env:GITHUB_REF_NAME (Get-ChildItem dist\*).FullName --title "Pixora $env:GITHUB_REF_NAME" --notes-file CHANGELOG.md
