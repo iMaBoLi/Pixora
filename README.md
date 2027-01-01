@@ -37,6 +37,10 @@ Text in a picture, a paused video, an error dialog, an app that won't let you se
 | **History** | Your last 200 copies, stored only on your computer; can be turned off |
 | **Appearance** | Dark, light, or follow Windows |
 
+## Download
+
+Get `Pixora-0.1.0-portable.zip` from the [latest release](https://github.com/iMaBoLi/Pixora/releases/latest), extract it and run `Pixora.exe`.
+
 ## Build the exe on your PC
 
 1. On the GitHub page, choose **Code**, then **Download ZIP**, and extract it (or clone the repository).
