@@ -34,7 +34,7 @@ namespace Pixora
             {
                 Log.Error("unhandled", args.Exception);
                 args.Handled = true;
-                Toast.Show("خطایی رخ داد. دوباره امتحان کنید.");
+                Toast.Show("Something went wrong. Please try again.");
             };
 
             ThemeManager.Apply();

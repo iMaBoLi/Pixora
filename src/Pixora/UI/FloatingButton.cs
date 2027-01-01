@@ -29,7 +29,7 @@ namespace Pixora.UI
             Topmost = true;
             Opacity = 0.72;
             Cursor = Cursors.Hand;
-            ToolTip = "کلیک: خواندن متن‌های صفحه";
+            ToolTip = "Click to scan the screen text";
             ContextMenu = menu;
 
             var circle = new Ellipse { Width = 52, Height = 52, StrokeThickness = 2 };

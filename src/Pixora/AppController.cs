@@ -44,7 +44,7 @@ namespace Pixora
             var taken = !scan
                 ? HotkeyManager.Describe(settings.ScanModifiers, settings.ScanKey)
                 : HotkeyManager.Describe(settings.QuickModifiers, settings.QuickKey);
-            tray.Notify("Pixora", $"برنامه دیگری میانبر {taken} را گرفته است. در تنظیمات یک میانبر دیگر انتخاب کنید.");
+            tray.Notify("Pixora", $"Another app is already using {taken}. Pick a different shortcut in Settings.");
         }
 
         public void SuspendHotkeys() => hotkeys.UnregisterAll();
@@ -98,7 +98,7 @@ namespace Pixora
             {
                 Log.Error("capture", error);
                 main?.Show();
-                Toast.Show("گرفتن تصویر صفحه ممکن نشد. دوباره امتحان کنید.");
+                Toast.Show("Couldn't capture the screen. Please try again.");
             }
             finally
             {
@@ -148,13 +148,13 @@ namespace Pixora
             }
             if (button != null) return;
 
-            var menu = new ContextMenu { FlowDirection = FlowDirection.RightToLeft };
+            var menu = new ContextMenu();
             foreach (var entry in new (string Title, Action Run)[]
             {
-                ("خواندن متن‌های صفحه", () => ScanAfterMenu(ScanMode.Full)),
-                ("کپی سریع یک ناحیه", () => ScanAfterMenu(ScanMode.QuickCopy)),
-                ("باز کردن Pixora", () => ShowMain()),
-                ("پنهان کردن این دکمه", ToggleButton),
+                ("Scan screen text", () => ScanAfterMenu(ScanMode.Full)),
+                ("Quick copy a region", () => ScanAfterMenu(ScanMode.QuickCopy)),
+                ("Open Pixora", () => ShowMain()),
+                ("Hide this button", ToggleButton),
             })
             {
                 var item = new MenuItem { Header = entry.Title };
