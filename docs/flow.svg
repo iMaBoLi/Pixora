@@ -7,15 +7,15 @@
     .s2 text { animation-delay: 2s } .s3 text { animation-delay: 4s } .s4 text { animation-delay: 6s }
     @keyframes ink { 0%,24% { fill: #0F1B33 } 28%,100% { fill: #F5F7FB } }
     .dash { stroke-dasharray: 6 8; animation: dash 1s linear infinite; }
-    @keyframes dash { to { stroke-dashoffset: 14 } }
+    @keyframes dash { to { stroke-dashoffset: -14 } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
   </style>
   <rect width="960" height="190" rx="24" fill="#0F1B33"/>
-  <path class="dash" d="M880 95H80" stroke="#3D7BFF" stroke-width="3"/>
-  <g font-size="21" font-weight="700" text-anchor="middle" direction="rtl">
-    <g class="step"><rect x="740" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="830" y="88">میانبر را بزنید</text><text x="830" y="118" font-size="15" direction="ltr">Ctrl + Shift + X</text></g>
-    <g class="step s2"><rect x="506" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="596" y="102">صفحه ثابت می‌شود</text></g>
-    <g class="step s3"><rect x="272" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="362" y="102">متن‌ها پیدا می‌شوند</text></g>
-    <g class="step s4"><rect x="40" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="130" y="102">بکشید و کپی کنید</text></g>
+  <path class="dash" d="M80 95H880" stroke="#3D7BFF" stroke-width="3"/>
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <g class="step"><rect x="40" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="130" y="88">Press the shortcut</text><text x="130" y="118" font-size="15">Ctrl + Shift + X</text></g>
+    <g class="step s2"><rect x="272" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="362" y="102">Screen freezes</text></g>
+    <g class="step s3"><rect x="506" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="596" y="102">Text is found</text></g>
+    <g class="step s4"><rect x="740" y="50" width="180" height="90" rx="18" fill="#172746"/><text x="830" y="102">Drag and copy</text></g>
   </g>
 </svg>
