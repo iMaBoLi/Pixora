@@ -15,11 +15,11 @@ namespace Pixora.UI
             CloseButton.Click += (s, e) => Close();
             MinimizeButton.Click += (s, e) => WindowState = WindowState.Minimized;
 
-            AddPage("home", "خانه", () => Pages.Home());
-            AddPage("history", "تاریخچه", () => Pages.History());
-            AddPage("languages", "زبان‌ها", () => Pages.Languages());
-            AddPage("settings", "تنظیمات", () => Pages.Settings());
-            AddPage("info", "راهنما و درباره", () => Pages.About());
+            AddPage("home", "Home", () => Pages.Home());
+            AddPage("history", "History", () => Pages.History());
+            AddPage("languages", "Languages", () => Pages.Languages());
+            AddPage("settings", "Settings", () => Pages.Settings());
+            AddPage("info", "Help & About", () => Pages.About());
             Navigate("home");
             Closed += (s, e) => Page.Content = null;
         }

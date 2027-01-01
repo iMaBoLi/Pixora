@@ -76,26 +76,26 @@ namespace Pixora.UI
         public static UIElement Home()
         {
             var settings = Core.Settings.Current;
-            var page = Page("هر متنی که می‌بینید، کپی کنید",
-                "صفحه ثابت می‌شود، متن‌ها مشخص می‌شوند و روی هر کدام که بخواهید می‌کشید. همه چیز روی همین کامپیوتر انجام می‌شود.");
+            var page = Page("Copy any text you can see",
+                "The screen freezes, the text is marked, and you drag over what you want. Everything happens on this computer.");
 
             var missing = new[] { "fas", "eng" }.Where(c => !ModelManager.Installed().Contains(c)).ToList();
             if (missing.Count > 0)
             {
-                var action = Button("download", "دریافت مدل‌ها", () => Controller.ShowMain("languages"), "PrimaryButton");
-                page.Children.Add(Row("یک قدم تا خواندن دقیق فارسی",
-                    "مدل فارسی و انگلیسی را یک بار دانلود کنید؛ بعد از آن اینترنت لازم نیست.", action));
+                var action = Button("download", "Get language models", () => Controller.ShowMain("languages"), "PrimaryButton");
+                page.Children.Add(Row("One step left for accurate Persian",
+                    "Download the Persian and English models once. No internet is needed after that.", action));
             }
 
-            var scan = Button("scan", "خواندن متن‌های صفحه", () => Controller.Scan(ScanMode.Full), "PrimaryButton");
+            var scan = Button("scan", "Scan screen text", () => Controller.Scan(ScanMode.Full), "PrimaryButton");
             scan.FontSize = 18;
             scan.MinHeight = 64;
             scan.Margin = new Thickness(0, 0, 0, 10);
             page.Children.Add(scan);
 
-            page.Children.Add(Row("خواندن کل صفحه", "از هر برنامه‌ای که هستید",
+            page.Children.Add(Row("Scan the whole screen", "From any app",
                 Keys(HotkeyManager.Describe(settings.ScanModifiers, settings.ScanKey))));
-            page.Children.Add(Row("کپی سریع", "دور متن کادر بکشید؛ مستقیم کپی می‌شود",
+            page.Children.Add(Row("Quick copy", "Draw a box around text and it's copied right away",
                 Keys(HotkeyManager.Describe(settings.QuickModifiers, settings.QuickKey))));
             return page;
         }
@@ -110,12 +110,12 @@ namespace Pixora.UI
 
         public static UIElement History()
         {
-            var page = Page("تاریخچه", "متن‌هایی که کپی کرده‌اید، فقط روی همین کامپیوتر.");
+            var page = Page("History", "Text you've copied, stored only on this computer.");
             var bar = new DockPanel { Margin = new Thickness(0, 0, 0, 12) };
             var list = new StackPanel();
             var search = new TextBox { Width = 260, HorizontalAlignment = HorizontalAlignment.Left };
-            System.Windows.Automation.AutomationProperties.SetName(search, "جست‌وجو در تاریخچه");
-            search.ToolTip = "جست‌وجو در تاریخچه";
+            System.Windows.Automation.AutomationProperties.SetName(search, "Search history");
+            search.ToolTip = "Search history";
 
             Action refresh = null;
             refresh = () =>
@@ -127,8 +127,8 @@ namespace Pixora.UI
                 if (items.Count == 0)
                 {
                     list.Children.Add(Text(search.Text.Length > 0
-                        ? "چیزی با این عبارت پیدا نشد."
-                        : "هنوز چیزی کپی نکرده‌اید. یک بار صفحه را بخوانید تا اینجا ذخیره شود.", "Hint"));
+                        ? "Nothing matches that search."
+                        : "You haven't copied anything yet. Scan the screen and your copies appear here.", "Hint"));
                     return;
                 }
                 foreach (var item in items)
@@ -142,10 +142,10 @@ namespace Pixora.UI
                         FlowDirection = TextUtils.IsRtl(item.Text) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
                     };
                     var time = DateTime.TryParse(item.Time, null, System.Globalization.DateTimeStyles.RoundtripKind, out var at)
-                        ? at.ToString("yyyy/MM/dd  HH:mm", new System.Globalization.CultureInfo("fa-IR")) : "";
-                    var copy = Button("copy", "کپی", () => { if (ClipboardHelper.SetText(item.Text)) Toast.Show("متن کپی شد"); });
-                    var edit = Button("edit", "ویرایش", () => new EditorWindow(item.Text).Show(), "GhostButton");
-                    var remove = Button("trash", "حذف", () => { Core.History.Remove(item); refresh(); }, "GhostButton");
+                        ? at.ToString("yyyy/MM/dd  HH:mm", System.Globalization.CultureInfo.InvariantCulture) : "";
+                    var copy = Button("copy", "Copy", () => { if (ClipboardHelper.SetText(item.Text)) Toast.Show("Text copied"); });
+                    var edit = Button("edit", "Edit", () => new EditorWindow(item.Text).Show(), "GhostButton");
+                    var remove = Button("trash", "Delete", () => { Core.History.Remove(item); refresh(); }, "GhostButton");
                     var actions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
                     actions.Children.Add(copy);
                     actions.Children.Add(edit);
@@ -160,10 +160,10 @@ namespace Pixora.UI
                 }
             };
 
-            var clear = Button("trash", "پاک کردن همه", () =>
+            var clear = Button("trash", "Clear all", () =>
             {
-                if (MessageBox.Show("همه تاریخچه پاک شود؟ قابل برگشت نیست.", "Pixora", MessageBoxButton.YesNo,
-                        MessageBoxImage.Warning, MessageBoxResult.No, MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign)
+                if (MessageBox.Show("Clear all history? This can't be undone.", "Pixora", MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning, MessageBoxResult.No)
                     != MessageBoxResult.Yes) return;
                 Core.History.Clear();
                 refresh();
@@ -184,8 +184,8 @@ namespace Pixora.UI
 
         public static UIElement Languages()
         {
-            var page = Page("زبان‌ها",
-                "متن انگلیسی با موتور خود ویندوز فوری خوانده می‌شود. مدل‌های زیر فارسی و زبان‌های دیگر را اضافه می‌کنند و دقت را بالا می‌برند. هر مدل روشن، خواندن را کمی کندتر می‌کند.");
+            var page = Page("Languages",
+                "English is read instantly by the Windows engine. The models below add Persian and other languages and improve accuracy. Each enabled model makes scanning a little slower.");
             var installed = ModelManager.Installed();
             var settings = Core.Settings.Current;
             Bars.Clear();
@@ -200,12 +200,12 @@ namespace Pixora.UI
                     var progress = new ProgressBar { Width = 130, Maximum = 1, Margin = new Thickness(0, 0, 10, 0) };
                     Bars[code] = progress;
                     controls.Children.Add(progress);
-                    controls.Children.Add(Button("close", "لغو", () => Downloads[code].Cancel()));
+                    controls.Children.Add(Button("close", "Cancel", () => Downloads[code].Cancel()));
                 }
                 else if (installed.Contains(code))
                 {
                     var use = new CheckBox { IsChecked = settings.Languages.Contains(code), Margin = new Thickness(0, 0, 12, 0) };
-                    System.Windows.Automation.AutomationProperties.SetName(use, "استفاده از " + model.Name);
+                    System.Windows.Automation.AutomationProperties.SetName(use, "Use " + model.Name);
                     use.Click += (s, e) =>
                     {
                         settings.Languages.Remove(code);
@@ -213,19 +213,19 @@ namespace Pixora.UI
                         settings.Save();
                     };
                     controls.Children.Add(use);
-                    controls.Children.Add(Button("trash", "حذف", () =>
+                    controls.Children.Add(Button("trash", "Delete", () =>
                     {
                         ModelManager.Delete(code);
                         Controller.ShowMain("languages");
                     }, "GhostButton"));
                 }
-                else controls.Children.Add(Button("download", "دانلود", () => Download(code)));
+                else controls.Children.Add(Button("download", "Download", () => Download(code)));
 
-                var state = downloading ? "در حال دانلود" : installed.Contains(code) ? "نصب شده" : model.Size;
+                var state = downloading ? "Downloading" : installed.Contains(code) ? "Installed" : model.Size;
                 page.Children.Add(Row(model.Name, state, controls));
             }
 
-            var import = Button("upload", "افزودن فایل مدل از کامپیوتر (.traineddata)", () =>
+            var import = Button("upload", "Add a model file from this computer (.traineddata)", () =>
             {
                 var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Tesseract model|*.traineddata" };
                 if (dialog.ShowDialog() != true) return;
@@ -237,7 +237,7 @@ namespace Pixora.UI
                 catch (Exception error)
                 {
                     Log.Error("import model", error);
-                    Toast.Show("فایل اضافه نشد. دوباره انتخاب کنید.");
+                    Toast.Show("Couldn't add the file. Choose it again.");
                 }
             });
             import.HorizontalAlignment = HorizontalAlignment.Left;
@@ -262,16 +262,16 @@ namespace Pixora.UI
                     Core.Settings.Current.Languages.Add(code);
                     Core.Settings.Current.Save();
                 }
-                Toast.Show("مدل نصب شد و آماده است");
+                Toast.Show("Model installed and ready");
             }
             catch (OperationCanceledException) when (cancel.IsCancellationRequested)
             {
-                Toast.Show("دانلود لغو شد");
+                Toast.Show("Download canceled");
             }
             catch (Exception error)
             {
                 Log.Error("download " + code, error);
-                Toast.Show("دانلود ناموفق بود. اینترنت را بررسی کنید و دوباره بزنید.");
+                Toast.Show("Download failed. Check your internet connection and try again.");
             }
             finally
             {
@@ -295,23 +295,23 @@ namespace Pixora.UI
         public static UIElement Settings()
         {
             var settings = Core.Settings.Current;
-            var page = Page("تنظیمات", "تغییرها همان لحظه ذخیره می‌شوند.");
+            var page = Page("Settings", "Changes are saved as you make them.");
 
-            page.Children.Add(Toggle("اجرا همراه ویندوز", "در پس‌زمینه و بدون باز شدن پنجره",
+            page.Children.Add(Toggle("Start with Windows", "In the background, without opening a window",
                 StartupManager.IsEnabled, StartupManager.Set));
-            page.Children.Add(Toggle("دکمه شناور", "همیشه روی صفحه؛ قابل جابه‌جایی",
+            page.Children.Add(Toggle("Floating button", "Always on screen; drag to move it",
                 settings.ShowFloatingButton, v => { settings.ShowFloatingButton = v; settings.Save(); }));
-            page.Children.Add(Toggle("بستن بعد از کپی", null,
+            page.Children.Add(Toggle("Close after copying", null,
                 settings.CloseAfterCopy, v => { settings.CloseAfterCopy = v; settings.Save(); }));
-            page.Children.Add(Toggle("کپی در یک خط", "شکست خط‌ها با فاصله جایگزین می‌شود",
+            page.Children.Add(Toggle("Copy as a single line", "Line breaks become spaces",
                 settings.JoinLines, v => { settings.JoinLines = v; settings.Save(); }));
-            page.Children.Add(Toggle("اصلاح حروف فارسی", "ي و ك عربی به ی و ک تبدیل می‌شوند",
+            page.Children.Add(Toggle("Fix Persian letters", "Converts Arabic Yeh and Kaf to their Persian forms",
                 settings.NormalizePersian, v => { settings.NormalizePersian = v; settings.Save(); }));
-            page.Children.Add(Toggle("ذخیره تاریخچه", "حداکثر ۲۰۰ متن آخر",
+            page.Children.Add(Toggle("Keep history", "Up to the last 200 copies",
                 settings.KeepHistory, v => { settings.KeepHistory = v; settings.Save(); }));
 
             var themes = new StackPanel { Orientation = Orientation.Horizontal };
-            foreach (var pair in new[] { new[] { "system", "ویندوز" }, new[] { "dark", "تیره" }, new[] { "light", "روشن" } })
+            foreach (var pair in new[] { new[] { "system", "Windows" }, new[] { "dark", "Dark" }, new[] { "light", "Light" } })
             {
                 var key = pair[0];
                 var button = new Button { Content = pair[1], Margin = new Thickness(3, 0, 3, 0) };
@@ -325,11 +325,11 @@ namespace Pixora.UI
                 };
                 themes.Children.Add(button);
             }
-            page.Children.Add(Row("ظاهر", null, themes));
+            page.Children.Add(Row("Appearance", null, themes));
 
-            page.Children.Add(Row("میانبر خواندن صفحه", "کلیک کنید و ترکیب تازه را فشار دهید",
+            page.Children.Add(Row("Scan shortcut", "Click, then press the new keys",
                 Recorder(settings.ScanModifiers, settings.ScanKey, (m, k) => { settings.ScanModifiers = m; settings.ScanKey = k; })));
-            page.Children.Add(Row("میانبر کپی سریع", "کلیک کنید و ترکیب تازه را فشار دهید",
+            page.Children.Add(Row("Quick copy shortcut", "Click, then press the new keys",
                 Recorder(settings.QuickModifiers, settings.QuickKey, (m, k) => { settings.QuickModifiers = m; settings.QuickKey = k; })));
             return page;
         }
@@ -392,14 +392,14 @@ namespace Pixora.UI
 
         public static UIElement About()
         {
-            var page = Page("راهنما و درباره", "Pixora 0.1.0، ساخته iMaBoLi");
+            var page = Page("Help & About", "Pixora 0.1.0, made by iMaBoLi");
             foreach (var pair in new[]
             {
-                new[] { "انتخاب متن", "روی کلمه‌ها بکشید. دوبار کلیک یک خط را انتخاب می‌کند. Ctrl به انتخاب قبلی اضافه می‌کند." },
-                new[] { "انتخاب کادری", "از جای خالی شروع کنید و دور متن‌ها کادر بکشید." },
-                new[] { "متن ریز یا کم‌رنگ", "کلید R را بزنید و دور آن کادر بکشید تا با بزرگ‌نمایی بیشتر خوانده شود." },
-                new[] { "میانبرهای صفحه اسکن", "Ctrl+C کپی، Ctrl+A همه، Ctrl+F جست‌وجو، E ویرایش، Tab نمایشگر بعدی، T جابه‌جایی نوار ابزار، Esc بستن." },
-                new[] { "حریم خصوصی", "تصویر صفحه ذخیره یا ارسال نمی‌شود. اینترنت فقط برای دانلود مدل زبان استفاده می‌شود." },
+                new[] { "Selecting text", "Drag over words. Double-click selects a line. Ctrl adds to the current selection." },
+                new[] { "Box selection", "Start on an empty spot and draw a box around the text." },
+                new[] { "Small or faint text", "Press R and draw a box around it to read it at a higher zoom." },
+                new[] { "Scan screen shortcuts", "Ctrl+C copy, Ctrl+A select all, Ctrl+F search, E edit, Tab next monitor, T move toolbar, Esc close." },
+                new[] { "Privacy", "Screen images are never saved or sent. The internet is used only to download language models." },
             })
             {
                 var content = new StackPanel();
@@ -409,7 +409,7 @@ namespace Pixora.UI
                 content.Children.Add(Text(pair[1], "Hint"));
                 page.Children.Add(Card(content));
             }
-            var link = Button("info", "صفحه پروژه در گیت‌هاب", () =>
+            var link = Button("info", "Project page on GitHub", () =>
             {
                 try { System.Diagnostics.Process.Start("https://github.com/iMaBoLi/Pixora"); }
                 catch (Exception error) { Log.Error("open project page", error); }
