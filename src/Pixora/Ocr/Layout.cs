@@ -44,12 +44,12 @@ namespace Pixora.Ocr
             if (lines.Count > 1 && depth < 32)
             {
                 // Large horizontal gaps first (sections), then column gutters, then paragraph gaps.
+                var columns = false;
                 if (TrySplit(lines, false, height * 2.0, out var parts) ||
-                    TrySplit(lines, true, height * 1.2, out parts) ||
+                    (columns = TrySplit(lines, true, height * 1.2, out parts)) ||
                     TrySplit(lines, false, height * 0.75, out parts))
                 {
-                    var horizontal = parts[0][0].Box.Bottom <= parts[1].Min(l => l.Box.Top);
-                    if (!horizontal && lines.Count(l => l.IsRtl) * 2 > lines.Count) parts.Reverse();
+                    if (columns && lines.Count(l => l.IsRtl) * 2 > lines.Count) parts.Reverse();
                     foreach (var part in parts)
                     {
                         var start = output.Count;

@@ -30,7 +30,7 @@ namespace Pixora.Ocr
             var result = new OcrResult();
             var fast = new List<OcrLine>();
             // The UI keeps drawing the captured image, so recognition works on its own copy.
-            using (var copy = (Bitmap)image.Clone(new Rectangle(0, 0, image.Width, image.Height), image.PixelFormat))
+            using (var copy = new Bitmap(image))
             {
                 try
                 {

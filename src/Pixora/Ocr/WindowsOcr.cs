@@ -24,15 +24,6 @@ namespace Pixora.Ocr
                 : OcrEngine.TryCreateFromUserProfileLanguages();
         }
 
-        public static bool IsAvailable
-        {
-            get
-            {
-                try { return CreateEngine() != null; }
-                catch (Exception error) { Core.Log.Error("windows ocr", error); return false; }
-            }
-        }
-
         /// <summary>
         /// Reads the area in overlapping tiles, each enlarged, so small text keeps enough pixels
         /// while staying under the engine's size limit.
