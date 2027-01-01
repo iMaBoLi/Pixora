@@ -14,6 +14,8 @@
 
 <img src="docs/hero.svg" width="100%" alt="Animation: the screen is scanned, text gets boxed, selected and copied">
 
+### [Download the latest release](https://github.com/iMaBoLi/Pixora/releases/latest)
+
 </div>
 
 ## How it works
@@ -39,9 +41,11 @@ Text in a picture, a paused video, an error dialog, an app that won't let you se
 
 ## Install
 
-There is no published release yet. Once there is, it will be on the [Releases](https://github.com/iMaBoLi/Pixora/releases) page as an installer and a portable zip. Until then, build from source.
+1. Download from the [latest release](https://github.com/iMaBoLi/Pixora/releases/latest): `setup.exe` to install, or `portable.zip` to run without installing.
+2. Run Pixora. From then on it starts with Windows (you can turn this off in Settings).
+3. On the **Languages** page, download the **Persian** and **English** models (about 19 MB). No internet is needed after that.
 
-On the **Languages** page, download the **Persian** and **English** models (about 19 MB). No internet is needed after that.
+The files are not code-signed. If SmartScreen warns you, choose **More info**, then **Run anyway**.
 
 ## Build from source
 
