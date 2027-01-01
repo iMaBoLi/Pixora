@@ -1,118 +1,102 @@
 <div align="center">
 
-<img src="assets/icon.png" width="128" alt="آیکون Pixora">
+<img src="assets/icon.png" width="128" alt="Pixora icon">
 
 # Pixora
 
-**هر متنی که روی صفحه می‌بینید، قابل کپی است.**
+**If you can see it on screen, you can copy it.**
 
-<img src="https://img.shields.io/badge/version-0.1.0-FFE14D?style=for-the-badge&labelColor=0F1B33" alt="نسخه 0.1.0">
-<img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20(x64)-3D7BFF?style=for-the-badge&labelColor=0F1B33" alt="ویندوز 10 و 11">
-<img src="https://img.shields.io/badge/OCR-100%25%20offline-F5F7FB?style=for-the-badge&labelColor=0F1B33" alt="کاملاً آفلاین">
+<img src="https://img.shields.io/badge/version-0.1.0-FFE14D?style=for-the-badge&labelColor=0F1B33" alt="Version 0.1.0">
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20(x64)-3D7BFF?style=for-the-badge&labelColor=0F1B33" alt="Windows 10 and 11">
+<img src="https://img.shields.io/badge/OCR-100%25%20offline-F5F7FB?style=for-the-badge&labelColor=0F1B33" alt="Fully offline">
 
 <br><br>
 
-<img src="docs/hero.svg" width="100%" alt="نمایش متحرک: صفحه اسکن می‌شود، متن‌ها کادر می‌گیرند، انتخاب و کپی می‌شوند">
-
-### [دانلود آخرین نسخه](https://github.com/iMaBoLi/Pixora/releases/latest)
+<img src="docs/hero.svg" width="100%" alt="Animation: the screen is scanned, text gets boxed, selected and copied">
 
 </div>
 
-<div dir="rtl">
+## How it works
 
-## چطور کار می‌کند
+<img src="docs/flow.svg" width="100%" alt="Press the shortcut, the screen freezes, text is found, drag and copy">
 
-<img src="docs/flow.svg" width="100%" alt="میانبر، ثابت شدن صفحه، پیدا شدن متن‌ها، کپی">
+Text in a picture, a paused video, an error dialog, an app that won't let you select, or a site that blocks copying: scan the screen and drag over it.
 
-متن داخل عکس، ویدیوی متوقف‌شده، پنجره خطا، برنامه‌ای که اجازه انتخاب نمی‌دهد یا سایتی که کپی را بسته است: صفحه را بخوانید و روی متن بکشید.
+## Features
 
-## امکانات
-
-| امکان | توضیح |
+| Feature | What it does |
 | --- | --- |
-| **موتور دوگانه** | OCR داخلی ویندوز برای انگلیسی (فوری) و Tesseract برای فارسی و زبان‌های دیگر |
-| **تقویت تصویر** | بزرگ‌نمایی متن ریز و خواندن جداگانه پوسته‌های روشن و تیره |
-| **خواندن دقیق ناحیه** | با کلید R دور متن ریز یا کم‌رنگ کادر بکشید |
-| **کپی سریع** | دور متن کادر بکشید؛ بدون هیچ کلیک دیگری کپی می‌شود |
-| **انتخاب راحت** | کشیدن روی متن، انتخاب کادری، دوبار کلیک برای یک خط، جست‌وجو |
-| **ویرایشگر** | اصلاح متن، یک‌خطی کردن، ذخیره در فایل |
-| **همیشه در دسترس** | دکمه شناور، آیکون کنار ساعت، میانبر قابل تغییر، اجرا همراه ویندوز |
-| **چند نمایشگر** | نمایشگرِ زیر ماوس خوانده می‌شود؛ با Tab به بعدی بروید |
-| **تاریخچه** | ۲۰۰ متن آخر، فقط روی کامپیوتر شما و قابل خاموش کردن |
-| **ظاهر** | رابط فارسی راست‌چین با پوسته تیره، روشن یا هماهنگ با ویندوز |
+| **Two engines** | Windows' built-in OCR for English (instant) and Tesseract for Persian and other languages |
+| **Image enhancement** | Enlarges small text and reads light and dark areas separately |
+| **Close-up reading** | Press R and box small or faint text |
+| **Quick copy** | Box some text and it's copied with no further clicks |
+| **Easy selection** | Drag over text, box select, double-click a line, search |
+| **Editor** | Fix the text, join lines, save to a file |
+| **Always at hand** | Floating button, tray icon, configurable shortcuts, starts with Windows |
+| **Multiple monitors** | Scans the monitor under the mouse; press Tab for the next one |
+| **History** | Your last 200 copies, stored only on your computer; can be turned off |
+| **Appearance** | Dark, light, or follow Windows |
 
-## نصب
+## Install
 
-۱. از صفحه [Releases](https://github.com/iMaBoLi/Pixora/releases/latest) فایل `setup.exe` (نصبی) یا `portable.zip` (بدون نصب) را بگیرید.
+There is no published release yet. Once there is, it will be on the [Releases](https://github.com/iMaBoLi/Pixora/releases) page as an installer and a portable zip. Until then, build from source.
 
-۲. برنامه را اجرا کنید. از اولین اجرا همراه ویندوز بالا می‌آید (در تنظیمات قابل خاموش کردن است).
+On the **Languages** page, download the **Persian** and **English** models (about 19 MB). No internet is needed after that.
 
-۳. در بخش **زبان‌ها** مدل **فارسی** و **انگلیسی** را دانلود کنید (حدود ۱۹ مگابایت). بعد از آن اینترنت لازم نیست.
+## Build from source
 
-> فایل‌ها امضای دیجیتال ندارند؛ اگر SmartScreen هشدار داد، روی «More info» و سپس «Run anyway» بزنید.
-
-## میانبرها
-
-| کلید | کار |
-| --- | --- |
-| `Ctrl + Shift + X` | خواندن متن‌های صفحه |
-| `Ctrl + Alt + X` | کپی سریع یک ناحیه |
-| `Ctrl + C` یا `Enter` | کپی انتخاب‌شده‌ها (بدون انتخاب: همه) |
-| `Ctrl + Shift + C` | کپی همه |
-| `Ctrl + A` | انتخاب همه |
-| `Ctrl + F` | جست‌وجو در متن‌های صفحه |
-| `E` | ویرایش متن |
-| `R` | خواندن دقیق یک ناحیه |
-| `T` | جابه‌جایی نوار ابزار به بالا یا پایین |
-| `Tab` | نمایشگر بعدی |
-| `Esc` | بستن |
-
-## سبک بودن
-
-برنامه با .NET Framework 4.8 ساخته شده که روی ویندوز 10 و 11 از پیش نصب است. مدل زبان فقط هنگام خواندن در حافظه می‌ماند و حدود یک دقیقه بعد آزاد می‌شود.
-
-## دقت
-
-هیچ OCR دقت صددرصد ندارد. متن خیلی ریز، دست‌خط، فونت‌های تزئینی و متن روی پس‌زمینه شلوغ ممکن است اشتباه خوانده شود؛ خواندن دقیق ناحیه (R) بیشتر این موارد را بهتر می‌کند.
-
-## حریم خصوصی
-
-تصویر صفحه ذخیره یا ارسال نمی‌شود. تنها اتصال اینترنتی برنامه، دانلود مدل زبان از مخزن رسمی Tesseract است.
-
-## ساخت از کد
-
-</div>
+Requires the .NET SDK 10.
 
 ```powershell
 dotnet build src/Pixora/Pixora.csproj -c Release
 ```
 
-<div dir="rtl">
+Pushing a tag such as `v0.1.0` builds the installer and portable zip and publishes a release.
 
-با .NET SDK 10. انتشار تگی مثل `v0.1.0` نصب‌کننده و نسخه بدون نصب را خودکار می‌سازد.
+## Shortcuts
 
-## ساختار پروژه
+| Key | Action |
+| --- | --- |
+| `Ctrl + Shift + X` | Scan screen text |
+| `Ctrl + Alt + X` | Quick copy a region |
+| `Ctrl + C` or `Enter` | Copy the selection (or everything if nothing is selected) |
+| `Ctrl + Shift + C` | Copy all |
+| `Ctrl + A` | Select all |
+| `Ctrl + F` | Search the text on screen |
+| `E` | Edit the text |
+| `R` | Read a region closely |
+| `T` | Move the toolbar to the top or bottom |
+| `Tab` | Next monitor |
+| `Esc` | Close |
 
-</div>
+## Lightweight
+
+Pixora uses .NET Framework 4.8, which ships with Windows 10 and 11. A language model stays in memory only while scanning and is released about a minute later.
+
+## Accuracy
+
+No OCR is 100% accurate. Very small text, handwriting, decorative fonts and text on busy backgrounds can be misread. Close-up reading (R) improves most of these.
+
+## Privacy
+
+Screen images are never saved or sent. The app only goes online to download language models from the official Tesseract repository.
+
+## Project layout
 
 ```
 src/Pixora/
-  Core/    تنظیمات، تاریخچه، میانبرها، گرفتن تصویر، اجرا همراه ویندوز
-  Ocr/     موتورها، پردازش تصویر، ترتیب خواندن، مدل‌ها
-  UI/      پوشش صفحه، دکمه شناور، پنجره اصلی، پوسته‌ها
-installer/ اسکریپت Inno Setup
+  Core/    settings, history, shortcuts, screen capture, startup
+  Ocr/     engines, image processing, reading order, models
+  UI/      overlay, floating button, main window, themes
+installer/ Inno Setup script
 ```
 
-<div dir="rtl">
+## Third-party components
 
-## سازگاری و مجوز اجزا
-
-[Tesseract](https://github.com/tesseract-ocr/tesseract) و [مدل‌هایش](https://github.com/tesseract-ocr/tessdata_best) (Apache 2.0)، [wrapper دات‌نت](https://github.com/charlesw/tesseract) (Apache 2.0)، فونت [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (OFL).
-
-</div>
+[Tesseract](https://github.com/tesseract-ocr/tesseract) and [its models](https://github.com/tesseract-ocr/tessdata_best) (Apache 2.0), the [.NET wrapper](https://github.com/charlesw/tesseract) (Apache 2.0), and the [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font (OFL).
 
 <div align="center">
 
-ساخته [iMaBoLi](https://github.com/iMaBoLi)
+Made by [iMaBoLi](https://github.com/iMaBoLi)
 
 </div>
