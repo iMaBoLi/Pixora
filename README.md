@@ -39,7 +39,7 @@ Text in a picture, a paused video, an error dialog, an app that won't let you se
 
 ## Download
 
-Get `Pixora-0.1.0-portable.zip` from the [latest release](https://github.com/iMaBoLi/Pixora/releases/latest), extract it and run `Pixora.exe`.
+From the [latest release](https://github.com/iMaBoLi/Pixora/releases/latest), get `Pixora-0.1.0-setup.exe` to install Pixora, or `Pixora-0.1.0-portable.zip` to run it without installing: extract it and run `Pixora.exe`.
 
 ## Build the exe on your PC
 
