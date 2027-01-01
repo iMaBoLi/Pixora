@@ -24,13 +24,24 @@ namespace Pixora.UI
             Closed += (s, e) => Page.Content = null;
         }
 
-        public void Navigate(string key) => items[key].IsChecked = true;
+        public string Current { get; private set; }
+
+        public void Navigate(string key)
+        {
+            // Navigating to the open page rebuilds it.
+            if (items[key].IsChecked == true) items[key].IsChecked = false;
+            items[key].IsChecked = true;
+        }
 
         private void AddPage(string icon, string title, Func<UIElement> build)
         {
-            var item = new RadioButton { Content = Icon.Labeled(icon, title), Style = (Style)FindResource("NavItem"), GroupName = "nav" };
+            var item = new RadioButton { Content = Pixora.UI.Icon.Labeled(icon, title), Style = (Style)FindResource("NavItem"), GroupName = "nav" };
             System.Windows.Automation.AutomationProperties.SetName(item, title);
-            item.Checked += (s, e) => Page.Content = build();
+            item.Checked += (s, e) =>
+            {
+                Current = icon;
+                Page.Content = build();
+            };
             items[icon] = item;
             Nav.Children.Add(item);
         }
