@@ -1,10 +1,10 @@
 # 0.1.0
 
-اولین نسخه Pixora.
+First release of Pixora.
 
-- خواندن همه متن‌های صفحه و کپی آن‌ها، کاملاً آفلاین
-- موتور دوگانه: OCR ویندوز برای انگلیسی و Tesseract برای فارسی و زبان‌های دیگر
-- انتخاب با کشیدن، انتخاب کادری، جست‌وجو و ویرایشگر متن
-- خواندن دقیق ناحیه برای متن‌های ریز و کپی سریع یک ناحیه
-- دکمه شناور، آیکون کنار ساعت، میانبر سراسری و اجرا همراه ویندوز
-- مدیریت مدل زبان داخل برنامه، تاریخچه، پوسته تیره و روشن
+- Read all the text on screen and copy it, fully offline
+- Two engines: Windows OCR for English, Tesseract for Persian and other languages
+- Drag selection, box selection, search and a text editor
+- Close-up region reading for small text, and quick copy of a region
+- Floating button, tray icon, global shortcuts and start with Windows
+- In-app language model manager, history, dark and light themes
