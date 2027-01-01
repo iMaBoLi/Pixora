@@ -14,8 +14,6 @@
 
 <img src="docs/hero.svg" width="100%" alt="Animation: the screen is scanned, text gets boxed, selected and copied">
 
-### [Download the latest release](https://github.com/iMaBoLi/Pixora/releases/latest)
-
 </div>
 
 ## How it works
@@ -39,23 +37,16 @@ Text in a picture, a paused video, an error dialog, an app that won't let you se
 | **History** | Your last 200 copies, stored only on your computer; can be turned off |
 | **Appearance** | Dark, light, or follow Windows |
 
-## Install
+## Build the exe on your PC
 
-1. Download from the [latest release](https://github.com/iMaBoLi/Pixora/releases/latest): `setup.exe` to install, or `portable.zip` to run without installing.
-2. Run Pixora. From then on it starts with Windows (you can turn this off in Settings).
-3. On the **Languages** page, download the **Persian** and **English** models (about 19 MB). No internet is needed after that.
+1. On the GitHub page, choose **Code**, then **Download ZIP**, and extract it (or clone the repository).
+2. Double-click `build.cmd`.
+3. In the Pixora Builder window, choose **Installer**, **Portable zip** or both, then press **Build**.
+4. Press **Open output folder**. The files are in `dist/`.
 
-The files are not code-signed. If SmartScreen warns you, choose **More info**, then **Run anyway**.
+The builder needs Windows 10 or 11 (x64) and an internet connection. If they are missing, it downloads the .NET SDK (about 250 MB) and Inno Setup.
 
-## Build from source
-
-Requires the .NET SDK 10.
-
-```powershell
-dotnet build src/Pixora/Pixora.csproj -c Release
-```
-
-Pushing a tag such as `v0.1.0` builds the installer and portable zip and publishes a release.
+After installing Pixora, open the **Languages** page and download the **Persian** and **English** models (about 19 MB). No internet is needed after that. The files are not code-signed, so if SmartScreen warns you, choose **More info**, then **Run anyway**.
 
 ## Shortcuts
 
@@ -93,6 +84,7 @@ src/Pixora/
   Ocr/     engines, image processing, reading order, models
   UI/      overlay, floating button, main window, themes
 installer/ Inno Setup script
+tools/     builder window and build steps (start with build.cmd)
 ```
 
 ## Third-party components
